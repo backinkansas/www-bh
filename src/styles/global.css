@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: autumn --default;
+}
+
+@theme {
+  --color-brand-primary: #D2A62E;
+  --color-beige: #f8f0eb;
+  --spacing-sm: 1rem;
+  --heading-family-name: var(--mono);
+  --body-family-name: var(--montserrat);
+  --font-weight-extralight: 100;
+}

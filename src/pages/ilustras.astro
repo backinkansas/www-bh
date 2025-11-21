@@ -1,0 +1,45 @@
+---
+import CategoryLayout from '../layouts/CategoryLayout.astro';
+import ilustras from '../assets/ilustras.json';
+import { Picture } from 'astro:assets';
+
+const allImages = import.meta.glob('../assets/ilustras/*.{jpg,jpeg,png}', {
+  eager: true,
+  import: 'default',
+});
+
+const imageMap = Object.fromEntries(
+  Object.entries(allImages).map(([path, image]) => {
+    const filename = path.split('/').pop();
+    return [filename, image];
+  })
+);
+---
+
+<CategoryLayout>
+  <main class='mt-[56px] px-4 overflow-x-hidden'>
+    <h1
+      class='font-(family-name:--heading-family-name) text-2xl text-center uppercase max-w-[680px] tracking-wider mx-auto my-4'
+    >
+      Ilustrações
+    </h1>
+    <ul class='flex flex-col gap-4 items-center w-full max-w-full'>
+      {
+        ilustras.data.map((item) => {
+          const filename = item.src.split('/').pop();
+          if (!filename) return null;
+          const image = imageMap[filename];
+          return image ? (
+            <li class='w-full max-w-full flex justify-center'>
+              <Picture
+                src={image}
+                alt={item.alt || item.name}
+                class='max-w-[680px] w-full h-auto'
+              />
+            </li>
+          ) : null;
+        })
+      }
+    </ul>
+  </main>
+</CategoryLayout>

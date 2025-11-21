@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import Chair from '../assets/chair2.svg';
+import Logo from '../assets/logo.svg';
+import Video from '../assets/bh.mp4';
+import HomepageMenu from './HomepageMenu.astro';
+import Contact from './contact.astro';
+---
+
+<div
+  class='flex flex-col md:flex-row items-center justify-between object-cover object-center'
+>
+  <video src={Video} autoplay loop muted class='md:hidden mb-6'></video>
+  <div class='flex flex-col items-center md:w-[50vw]'>
+    <Picture src={Chair} alt='' class='w-[7.5rem]' />
+    <Picture src={Logo} alt='Bruna Herminio' class='w-[18.75rem] mb-6' />
+    <h1
+      class='font-(family-name:--heading-family-name) text-lg text-center uppercase max-w-[430px] font-extralight tracking-wider'
+    >
+      Cria da Baixada tentando me colocar nessa coisa doida chamada mundo.
+    </h1>
+    <HomepageMenu />
+    <Contact />
+  </div>
+  <video
+    src={Video}
+    autoplay
+    loop
+    muted
+    class='hidden md:block md:w-[50vw] md:h-[100vh] md:object-cover'></video>
+</div>

@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "src": "ilustras/monstro.jpg",
+      "alt": "",
+      "name": "O Monstro"
+    },
+    {
+      "src": "ilustras/paredes.jpg",
+      "alt": "",
+      "name": "Paredes"
+    },
+    {
+      "src": "ilustras/ja_parou_pra_pensar.jpg",
+      "alt": "",
+      "name": "Já parou pra pensar?"
+    },
+    {
+      "src": "ilustras/toxico.jpg",
+      "alt": "",
+      "name": "Tóxico"
+    },
+    {
+      "src": "ilustras/mulher_azul.jpg",
+      "alt": "",
+      "name": "A Mulher Azul"
+    },
+    {
+      "src": "ilustras/contraste.jpg",
+      "alt": "",
+      "name": "Contraste"
+    },
+    {
+      "src": "ilustras/dia_no_morro.jpg",
+      "alt": "",
+      "name": "O dia no morro"
+    },
+    {
+      "src": "ilustras/bxd.jpg",
+      "alt": "",
+      "name": "BXD"
+    },
+    {
+      "src": "ilustras/noite_no_morro.jpg",
+      "alt": "",
+      "name": "A noite no morro"
+    },
+    {
+      "src": "ilustras/revolucao.jpg",
+      "alt": "",
+      "name": "Revolução"
+    },
+    {
+      "src": "ilustras/tudo_viado.jpg",
+      "alt": "",
+      "name": "Tudo Viado"
+    }
+  ]
+}

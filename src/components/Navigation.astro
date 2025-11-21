@@ -1,0 +1,150 @@
+---
+import { Picture } from 'astro:assets';
+import Chair from '../assets/chair2.svg';
+---
+
+<nav class='fixed top-0 w-full bg-beige flex justify-between'>
+  <!-- Hamburger menu for mobile -->
+  <div class='md:hidden group relative' id='mobile-menu-container'>
+    <button
+      type='button'
+      class='p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary'
+      aria-label='Toggle menu'
+      id='mobile-menu-button'
+    >
+      <svg
+        class='w-6 h-6'
+        fill='none'
+        stroke='currentColor'
+        viewBox='0 0 24 24'
+        xmlns='http://www.w3.org/2000/svg'
+      >
+        <path
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          stroke-width='2'
+          d='M4 6h16M4 12h16M4 18h16'></path>
+      </svg>
+    </button>
+    <!-- Dropdown menu for mobile -->
+    <ul
+      class='absolute top-full left-0 p-2 bg-beige shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 min-w-[200px]'
+      id='mobile-menu'
+    >
+      <li
+        class='m-2 p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary hover:font-bold hover:text-beige active:text-beige hover:cursor-pointer'
+      >
+        <a href='/' rel='noreferrer' class='block'>Início</a>
+      </li>
+      <li
+        class='m-2 p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary hover:font-bold hover:text-beige active:text-beige hover:cursor-pointer'
+      >
+        <a href='/ilustras' rel='noreferrer' class='block'>Ilustrações</a>
+      </li>
+      <li
+        class='m-2 p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary hover:font-bold hover:text-beige active:text-beige hover:cursor-pointer'
+      >
+        <a href='/colagens' rel='noreferrer' class='block'>Colagens</a>
+      </li>
+      <li
+        class='m-2 p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary hover:font-bold hover:text-beige active:text-beige hover:cursor-pointer'
+      >
+        <a href='/ceramica' rel='noreferrer' class='block'>Cerâmica</a>
+      </li>
+      <li
+        class='m-2 p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary hover:font-bold hover:text-beige active:text-beige hover:cursor-pointer'
+      >
+        <a href='/editoriais' rel='noreferrer' class='block'
+          >Ilustrações Editoriais</a
+        >
+      </li>
+      <li
+        class='m-2 p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary hover:font-bold hover:text-beige active:text-beige hover:cursor-pointer'
+      >
+        <a
+          target='_blank'
+          href='https://brunaherminio.lojavirtualnuvem.com.br/'
+          rel='noreferrer'
+          class='block'>Loja</a
+        >
+      </li>
+    </ul>
+  </div>
+
+  <!-- Desktop horizontal menu -->
+  <div>
+    <ul
+      class='hidden md:flex items-center gap-4 font-(family-name:--heading-family-name) uppercase tracking-wider font-extralight md:py-2'
+    >
+      <li
+        class='p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary hover:font-bold hover:text-beige active:text-beige hover:cursor-pointer'
+      >
+        <a href='/' rel='noreferrer'>Início</a>
+      </li>
+      <li
+        class='p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary hover:font-bold hover:text-beige active:text-beige hover:cursor-pointer'
+      >
+        <a href='/ilustras' rel='noreferrer'>Ilustrações</a>
+      </li>
+      <li
+        class='p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary hover:font-bold hover:text-beige active:text-beige hover:cursor-pointer'
+      >
+        <a href='/colagens' rel='noreferrer'>Colagens</a>
+      </li>
+      <li
+        class='p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary hover:font-bold hover:text-beige active:text-beige hover:cursor-pointer'
+      >
+        <a href='/ceramica' rel='noreferrer'>Cerâmica</a>
+      </li>
+      <li
+        class='p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary hover:font-bold hover:text-beige active:text-beige hover:cursor-pointer'
+      >
+        <a href='/editoriais' rel='noreferrer'>Ilustrações Editoriais</a>
+      </li>
+      <li
+        class='p-2 transition-colors hover:bg-brand-primary active:bg-brand-primary hover:font-bold hover:text-beige active:text-beige hover:cursor-pointer'
+      >
+        <a
+          target='_blank'
+          href='https://brunaherminio.lojavirtualnuvem.com.br/'
+          rel='noreferrer'>Loja</a
+        >
+      </li>
+    </ul>
+  </div>
+  <div class='flex m-2'>
+    <a href='/'>
+      <Picture src={Chair} alt='Voltar ao início' class='w-[3rem]' />
+    </a>
+  </div>
+</nav>
+
+<script>
+  // Toggle mobile menu on button click
+  const menuButton = document.getElementById('mobile-menu-button');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuContainer = document.getElementById('mobile-menu-container');
+
+  if (menuButton && mobileMenu) {
+    menuButton.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isVisible = mobileMenu.classList.contains('opacity-100');
+
+      if (isVisible) {
+        mobileMenu.classList.remove('opacity-100', 'visible');
+        mobileMenu.classList.add('opacity-0', 'invisible');
+      } else {
+        mobileMenu.classList.remove('opacity-0', 'invisible');
+        mobileMenu.classList.add('opacity-100', 'visible');
+      }
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (e.target instanceof Node && !menuContainer?.contains(e.target)) {
+        mobileMenu.classList.remove('opacity-100', 'visible');
+        mobileMenu.classList.add('opacity-0', 'invisible');
+      }
+    });
+  }
+</script>
